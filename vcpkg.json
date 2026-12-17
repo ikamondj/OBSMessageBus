@@ -1,0 +1,5 @@
+{
+  "name": "obs-message-bus",
+  "version-string": "0.1.0",
+  "dependencies": ["nng", "nlohmann-json"]
+}
