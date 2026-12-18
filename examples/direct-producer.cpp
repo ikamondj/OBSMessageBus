@@ -65,10 +65,10 @@ void example_stop_direct_publisher()
 
 // A worker or an OBS callback can publish. The lock covers the entire call
 // so closing the publisher also waits for any call already in progress.
-int32_t example_emit_direct_boss_marker()
+int32_t example_publish_direct_message()
 {
-    constexpr char source[] = "example-marker-source";
-    constexpr char payload[] = "{\"event\":\"marker\",\"label\":\"Boss defeated\"}";
+    constexpr char source[] = "example-direct-producer";
+    constexpr char payload[] = "Hello from OBS Message Bus";
     const std::lock_guard lock(publisher_mutex);
     return publish ? publish(source, sizeof(source) - 1, payload, sizeof(payload) - 1)
                    : OBS_MESSAGE_BUS_PUBLISH_UNAVAILABLE;

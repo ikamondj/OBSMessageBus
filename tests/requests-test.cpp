@@ -25,7 +25,7 @@ int main()
     receiver.version = 2; CHECK(!bus_valid_ack_receiver(&receiver)); receiver.version = 1;
     CHECK(!bus_valid_ack_receiver(nullptr));
     const json request{{"bus_request", 1}, {"id", "request-1"}, {"target", "test-receiver"},
-        {"payload", {{"event", "marker"}, {"label", "Song"}}}};
+        {"payload", {{"message", "request test"}}}};
     CHECK(json::parse(bus_route_request("{bad", "test", receivers))["status"] == OBS_MESSAGE_BUS_REJECTED);
     CHECK(json::parse(bus_route_request(std::string(OBS_MESSAGE_BUS_MAX_BYTES + 1, 'x'), "test", receivers))["status"] == OBS_MESSAGE_BUS_REJECTED);
     auto wrong = request; wrong["target"] = "absent";

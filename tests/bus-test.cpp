@@ -48,7 +48,7 @@ static void queue_test()
     CHECK(abi_c_test());
     bus_queue queue;
     publisher_context p{&queue, "test-source"};
-    char bytes[] = "marker";
+    char bytes[] = "message";
     CHECK(!bus_publish(&p, bytes, sizeof(bytes)));
     bus_start(queue);
     CHECK(!bus_publish(nullptr, bytes, 1));
@@ -110,7 +110,7 @@ static void transport_test(const std::string &url)
     CHECK(nng_push0_open(&producer) == 0);
     CHECK(nng_socket_set_ms(producer, NNG_OPT_SENDTIMEO, 2000) == 0);
     CHECK(nng_dial(producer, connected_url.c_str(), nullptr, 0) == 0);
-    char payload[] = "{\"event\":\"marker\",\"label\":\"NNG test\"}";
+    char payload[] = "{\"message\":\"NNG test\"}";
     CHECK(nng_send(producer, payload, sizeof(payload) - 1, 0) == 0);
     bus_queue queue; bus_start(queue);
     std::deque<bus_message> batch;
